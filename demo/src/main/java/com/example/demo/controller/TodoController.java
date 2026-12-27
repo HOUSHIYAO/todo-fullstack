@@ -4,6 +4,7 @@ import com.example.demo.repository.TodoRepository;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
+import java.time.LocalDate;
 import java.util.List;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -28,7 +29,10 @@ public class TodoController {
     }
     @PostMapping//新增
     public Map<String, Object> add(@RequestBody Map<String, String> body) {
-        repository.insert(body.get("title"));
+        String title=body.get("title");
+        String due=body.get("dueDate");
+        LocalDate dueDate=(due==null||due.isEmpty())?null :LocalDate.parse(due);
+        repository.insert(title,dueDate);
         return Map.of("code", 0, "msg", "添加成功");
     }
 
